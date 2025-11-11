@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Orders - Purely Handmade</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='my_orders.css') }}">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">PURELY HANDMADE</div>
+    <a href="{{ url_for('landingpage') }}" class="btn">🏠 Home</a>
+</header>
+
+<main class="container">
+    <h1>My Orders</h1>
+    <div id="ordersContainer" class="orders"></div>
+</main>
+
+<footer class="footer">
+    © 2025 by: Angel Sabellano | Purely Handmade Crochet <br>
+    Supporting Artisans, One Creation at a Time.
+</footer>
+
+<script>
+async function loadMyOrders() {
+    const res = await fetch("/api/my_orders_status");
+    const data = await res.json();
+
+    const container = document.getElementById("ordersContainer");
+    container.innerHTML = "";
+
+    if (data.status === "success" && data.orders.length > 0) {
+        data.orders.forEach(orderGroup => {
+            const statusClass = "status-" + orderGroup.order.status.toLowerCase().replace(' ', '_');
+
+            let orderHTML = `
+                <div class="order-card">
+                    <div class="order-header">
+                        <h3>Order #${orderGroup.order.id}</h3>
+                        <span class="order-status ${statusClass}">
+                            ${orderGroup.order.status.replace('_',' ').toUpperCase()}
+                        </span>
+                    </div>
+                    <p><strong>User:</strong> ${orderGroup.order.user_name}</p>
+                    <p><strong>Order Date:</strong> ${new Date(orderGroup.order.created_at).toLocaleString()}</p>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Qty</th>
+                                <th>Price</th>
+                                <th>Subtotal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+
+            orderGroup.items.forEach(item => {
+                orderHTML += `
+                    <tr>
+                        <td>${item.product_name}</td>
+                        <td>${item.quantity}</td>
+                        <td>₱${item.price.toFixed(2)}</td>
+                        <td>₱${(item.price * item.quantity).toFixed(2)}</td>
+                    </tr>
+                `;
+            });
+
+            orderHTML += `
+                        </tbody>
+                    </table>
+                    <div class="order-total">
+                        <strong>Total:</strong> ₱${orderGroup.order.total.toFixed(2)}
+                    </div>
+                </div>
+            `;
+
+            container.innerHTML += orderHTML;
+        });
+    } else {
+        container.innerHTML = "<p class='no-orders'>You have no orders yet.</p>";
+    }
+}
+
+// Initial load
+loadMyOrders();
+
+// Refresh every 5 seconds to reflect seller updates automatically
+setInterval(loadMyOrders, 5000);
+</script>
+
+</body>
+</html>

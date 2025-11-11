@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About Us - Purely Handmade</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='aboutus.css') }}">
+</head>
+<body>
+
+  <!-- Top Header -->
+  <div class="header">
+    About Us
+  </div>
+
+  <!-- About Section -->
+  <div class="about-container">
+    <p>
+      Welcome to <strong>Purely Handmade</strong> — your home for warm, heartfelt, and lovingly crafted crochet creations.
+      We believe that every loop, stitch, and pattern tells a story of patience, creativity, and care.
+    </p>
+    <p>
+      Founded by Angel Sabellano, Purely Handmade is a small passion project turned into a space where people can find joy
+      in uniquely handmade items. From soft toys and scarves to baskets and blankets, each product is made with
+      high-quality yarn and a lot of love.
+    </p>
+    <p>
+      Our mission is to support local artistry, bring comfort through crafts, and share the warmth of handmade
+      with every customer. Whether you're buying for yourself or a gift for someone special, we hope our creations
+      bring a smile to your heart.
+    </p>
+  </div>
+
+  <!-- Social Links -->
+  <div class="social-section">
+    <h3>Follow Us On</h3>
+    <p>Facebook: Angel Sabellano</p>
+    <p>TikTok: ucantfindanj</p>
+    <p>Instagram: ucantfindanj</p>
+  </div>
+
+  <!-- Back Button -->
+  <div class="back-button">
+   <a href="{{ request.args.get('from') == 'homepage' and url_for('home') or url_for('landingpage') }}" class="btn">
+    Back
+</a>
+
+  </div>
+
+  <!-- Bottom Header / Footer -->
+  <div class="bottom-header">
+    <p> © 2025 by: Angel Sabellano | Purely Handmade Crochet | Supporting Artisans, One Creation at a Time.</p>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results - {{ query }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='landingpage.css') }}">
+</head>
+<body>
+    <header class="header">
+        <div class="logo">PURELY HANDMADE</div>
+        <a href="{{ url_for('landingpage') }}" class="btn">🏠 Back to Home</a>
+    </header>
+
+    <section class="search-results">
+        <h2>Search Results for: <em>{{ query }}</em></h2>
+
+        {% if results %}
+            <div class="product-grid">
+                {% for product in results %}
+                <div class="product-item">
+                    <img src="{{ url_for('static', filename='images/' + product.image) }}" alt="{{ product.name }}">
+                    <span>{{ product.name }}</span>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>No products found matching "<strong>{{ query }}</strong>".</p>
+        {% endif %}
+    </section>
+
+    <footer class="footer">
+        © 2025 Purely Handmade Crochet | All Rights Reserved.
+    </footer>
+</body>
+</html>

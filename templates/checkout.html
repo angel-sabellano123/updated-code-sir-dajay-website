@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Checkout</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='checkout.css') }}">
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <h1>Purely Handmade Crochet</h1>
+    <p>Supporting Artisans, One Creation at a Time</p>
+  </div>
+
+  <!-- Container -->
+  <div class="container">
+    <h2>🛒 Order Summary</h2>
+
+    {% if items %}
+    <table>
+      <tr>
+        <th>Item Name</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Subtotal</th>
+      </tr>
+      {% for item in items %}
+      <tr>
+        <td>{{ item['product_name'] }}</td>
+        <td>₱{{ '%.2f'|format(item['price']) }}</td>
+        <td>{{ item['quantity'] }}</td>
+        <td>₱{{ '%.2f'|format(item['price'] * item['quantity']) }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+
+    <div class="total">
+      <strong>Total:</strong> ₱{{ '%.2f'|format(total) }}
+    </div>
+
+    <h3>Shipping & Payment Information</h3>
+    <form action="{{ url_for('checkout') }}" method="POST">
+      <label for="fullname">Full Name:</label>
+      <input type="text" name="fullname" id="fullname" value="{{ user['fullname'] }}" required>
+
+      <label for="contact">Contact Number:</label>
+      <input type="text" name="contact" id="contact" value="{{ user.get('contact', '') }}" required>
+
+      <label for="address">Shipping Address:</label>
+      <textarea name="address" id="address" required>{{ user.get('address', '') }}</textarea>
+
+      <label for="payment">Payment Method:</label>
+      <select name="payment" id="payment" required>
+        <option value="">-- Select Payment Method --</option>
+        <option value="GCash">GCash</option>
+        <option value="PayPal">PayPal</option>
+        <option value="Cash On Delivery">Cash On Delivery</option>
+      </select>
+
+      <div class="buttons">
+        <button type="submit">Confirm Order</button>
+      </div>
+    </form>
+    {% else %}
+      <p style="text-align:center;">Your cart is empty.</p>
+    {% endif %}
+  </div>
+
+
+  <div class="footer">
+    <p>© 2025 by: Angel Sabellano | Purely Handmade Crochet</p>
+  </div>
+
+</body>
+</html>

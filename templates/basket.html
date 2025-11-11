@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Crochet Handwoven Basket</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='basket.css') }}">
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    CROCHET HANDWOVEN BASKET
+  </div>
+
+  <div class="container">
+    <h2>Handwoven Basket Collection</h2>
+
+    <!-- Form submits to Flask add_to_cart route -->
+    <form action="{{ url_for('add_to_cart') }}" method="POST">
+
+      <!-- Round Basket -->
+      <div class="item">
+        <input type="checkbox" id="basket1" name="item_70_selected" value="1" />
+        <label for="basket1">
+          <img src="{{ url_for('static', filename='images/round.jpg') }}" alt="Round Basket"> Round Basket
+        </label>
+        <div>Price: ₱250.00</div>
+        <div>Quantity: <input type="number" name="item_70_qty" value="1" min="1" /></div>
+      </div>
+
+      <!-- Oval Basket -->
+      <div class="item">
+        <input type="checkbox" id="basket2" name="item_71_selected" value="1" />
+        <label for="basket2">
+          <img src="{{ url_for('static', filename='images/oval.jpg') }}" alt="Oval Basket"> Oval Basket
+        </label>
+        <div>Price: ₱300.00</div>
+        <div>Quantity: <input type="number" name="item_71_qty" value="1" min="1" /></div>
+      </div>
+
+      <!-- Mini Basket -->
+      <div class="item">
+        <input type="checkbox" id="basket3" name="item_72_selected" value="1" />
+        <label for="basket3">
+          <img src="{{ url_for('static', filename='images/mini.jpg') }}" alt="Mini Basket"> Mini Basket
+        </label>
+        <div>Price: ₱150.00</div>
+        <div>Quantity: <input type="number" name="item_72_qty" value="1" min="1" /></div>
+      </div>
+
+      <!-- Storage Basket -->
+      <div class="item">
+        <input type="checkbox" id="basket4" name="item_73_selected" value="1" />
+        <label for="basket4">
+          <img src="{{ url_for('static', filename='images/storage.jpg') }}" alt="Storage Basket"> Storage Basket
+        </label>
+        <div>Price: ₱350.00</div>
+        <div>Quantity: <input type="number" name="item_73_qty" value="1" min="1" /></div>
+      </div>
+
+      <!-- Handled Basket -->
+      <div class="item">
+        <input type="checkbox" id="basket5" name="item_74_selected" value="1" />
+        <label for="basket5">
+          <img src="{{ url_for('static', filename='images/handled.jpg') }}" alt="Handled Basket"> Handled Basket
+        </label>
+        <div>Price: ₱400.00</div>
+        <div>Quantity: <input type="number" name="item_74_qty" value="1" min="1" /></div>
+      </div>
+
+      <button type="submit" class="add-button">Add to Cart</button>
+    </form>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="bottom-header">
+    <p>© 2025 by: Angel Sabellano | Purely Handmade Crochet | Supporting Artisans, One Creation at a Time.</p>
+  </div>
+
+</body>
+</html>

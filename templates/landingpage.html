@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purely Handmade - Landing Page</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='landingpage.css') }}">
+</head>
+<body>
+
+    <div class="welcome-message">
+        Welcome to Purely Handmade Crochet!
+    </div>
+
+    <header class="header">
+        <div class="logo">PURELY HANDMADE</div>
+
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search handcrafted products..." autocomplete="off">
+            <div id="suggestions" class="suggestions-box"></div>
+
+            <a href="/aboutus?from=landing" class="btn">About Us</a>
+
+            {% if session.get('user_id') %}
+                <a href="{{ url_for('my_orders') }}" class="btn">My Orders</a>
+                <a href="{{ url_for('account') }}" class="btn">My Account</a>
+            {% else %}
+                <a href="{{ url_for('login') }}" class="btn">Login</a>
+                <a href="{{ url_for('register') }}" class="btn">Register</a>
+            {% endif %}
+
+            <a href="{{ url_for('matcart') }}" class="btn cart-btn">🛒 Cart</a>
+
+            {% if session.get('user_id') %}
+                <a href="{{ url_for('logout') }}" class="btn logout-btn">Logout</a>
+            {% endif %}
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Discover the Beauty of Handmade</h1>
+        <p>Support artisans and find unique handcrafted products made with love.</p>
+        <a href="{{ url_for('materials') }}" class="btn">Start Shopping</a>
+    </section>
+
+    <section class="categories">
+        <h2>Shop by Category</h2>
+        <div class="category-list">
+            <div class="category-item">
+                <a href="{{ url_for('materials') }}">
+                    <img src="../static/images/mat.jpg" alt="Crochet Materials">
+                    <span>Crochet Materials</span>
+                </a>
+            </div>
+
+            <div class="category-item">
+                <a href="{{ url_for('flowers') }}">
+                    <img src="../static/images/flowers.jpg" alt="Flowers">
+                    <span>Flowers</span>
+                </a>
+            </div>
+
+            <div class="category-item">
+                <a href="{{ url_for('homedecor') }}">
+                    <img src="../static/images/home.jpg" alt="Home Decor">
+                    <span>Home Decor</span>
+                </a>
+            </div>
+
+            <div class="category-item">
+                <a href="{{ url_for('toys') }}">
+                    <img src="../static/images/toys.jpg" alt="Toys">
+                    <span>Toys</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="product-grid">
+        <div class="product-item">
+            <a href="{{ url_for('blanket') }}">
+                <img src="../static/images/blanket.jpg" alt="Handmade Crochet Blanket">
+                <span>Handmade Crochet Blanket</span>
+            </a>
+        </div>
+
+        <div class="product-item">
+            <a href="{{ url_for('scarf') }}">
+                <img src="../static/images/scarf.jpg" alt="Knitted Scarf">
+                <span>Knitted Scarf</span>
+            </a>
+        </div>
+
+        <div class="product-item">
+            <a href="{{ url_for('booties') }}">
+                <img src="../static/images/booties.jpg" alt="Crochet Baby Booties">
+                <span>Crochet Baby Booties</span>
+            </a>
+        </div>
+
+        <div class="product-item">
+            <a href="{{ url_for('basket') }}">
+                <img src="../static/images/basket.jpg" alt="Handwoven Basket">
+                <span>Handwoven Basket</span>
+            </a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        © 2025 by: Angel Sabellano | Purely Handmade Crochet | Supporting Artisans, One Creation at a Time.
+    </footer>
+
+    <script>
+const searchInput = document.getElementById("searchInput");
+const suggestionsBox = document.getElementById("suggestions");
+
+// --- FETCH AUTOCOMPLETE SUGGESTIONS ---
+searchInput.addEventListener("keyup", async function(e) {
+    const query = this.value.trim();
+
+    // If user presses Enter → perform search
+    if (e.key === "Enter" && query.length > 0) {
+        window.location.href = `/search?query=${encodeURIComponent(query)}`;
+        return;
+    }
+
+    if (query.length === 0) {
+        suggestionsBox.style.display = "none";
+        return;
+    }
+
+    try {
+        const response = await fetch(`/search_suggestions?query=${encodeURIComponent(query)}`);
+        const suggestions = await response.json();
+
+        suggestionsBox.innerHTML = "";
+        if (suggestions.length > 0) {
+            suggestions.forEach(item => {
+                const div = document.createElement("div");
+                div.textContent = item;
+                div.onclick = () => {
+                    // When a suggestion is clicked → go to search results page
+                    window.location.href = `/search?query=${encodeURIComponent(item)}`;
+                };
+                suggestionsBox.appendChild(div);
+            });
+            suggestionsBox.style.display = "block";
+        } else {
+            suggestionsBox.style.display = "none";
+        }
+    } catch (error) {
+        console.error("Error fetching suggestions:", error);
+    }
+});
+</script>
+
+</body>
+</html>

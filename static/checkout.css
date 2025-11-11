@@ -1,0 +1,104 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background-color: white;
+  color: #333;
+}
+
+.header, .footer {
+  background-color: brown;
+  padding: 20px;
+  text-align: center;
+  color: white;
+  box-shadow: 0px 2px 5px rgba(0,0,0,0.1);
+}
+
+.header h1, .footer p {
+  margin: 0;
+}
+
+.container {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 20px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+}
+
+h2, h3 {
+  text-align: center;
+  color: black;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+th, td {
+  padding: 12px;
+  border: 1px solid #ddd;
+  text-align: center;
+}
+
+th {
+  background-color: brown;
+  color: black;
+}
+
+.total {
+  text-align: right;
+  font-size: 1.2em;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+form label {
+  display: block;
+  margin: 10px 0 5px;
+  font-weight: bold;
+}
+
+form input, form textarea, form select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  margin-bottom: 15px;
+  font-size: 1em;
+}
+
+.buttons {
+  text-align: center;
+}
+
+.buttons button {
+  background-color: brown;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 8px;
+  font-size: 1em;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.buttons button:hover {
+  background-color: brown;
+}
+
+@media (max-width: 600px) {
+  th, td {
+    font-size: 0.9em;
+    padding: 8px;
+  }
+  form input, form textarea, form select {
+    font-size: 0.9em;
+    padding: 8px;
+  }
+  .buttons button {
+    width: 100%;
+  }
+}

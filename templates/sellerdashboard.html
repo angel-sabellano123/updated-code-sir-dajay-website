@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Seller Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='sellerdashboard.css') }}">
+</head>
+<body>
+
+<!-- Header + Navigation -->
+<div class="header">
+    <h1>Seller Dashboard</h1>
+    <div class="nav-links">
+        <a class="nav-btn" href="{{ url_for('seller_dashboard') }}">🏠 Dashboard</a>
+        <a class="nav-btn" href="{{ url_for('seller_products') }}">🧶 My Products</a>
+        <a class="nav-btn" href="{{ url_for('add_product') }}">➕ Add Product</a>
+        <a class="nav-btn" href="{{ url_for('seller_orders') }}">📦 Orders</a>
+        <a class="nav-btn" href="{{ url_for('seller_messages') }}">💬 Messages</a>
+        <a class="nav-btn" href="{{ url_for('seller_earnings') }}">💰 Earnings</a>
+        <a class="nav-btn" href="{{ url_for('seller_reviews') }}">⭐ Reviews</a>
+        <a class="nav-btn" href="{{ url_for('seller_notifications') }}">🔔 Notifications</a>
+        <a class="nav-btn logout-btn" href="{{ url_for('logout') }}">🚪 Logout</a>
+    </div>
+</div>
+
+<!-- Orders -->
+<div class="container">
+    <h2>Orders</h2>
+
+    {% if orders %}
+        {% for order_group in orders %}
+            {% set status = order_group['order']['status'] %}
+            <div class="order-card" id="order-{{ order_group['order']['id'] }}">
+                <div class="order-header">
+                    <strong>Order #{{ order_group['order']['id'] }}</strong> |
+                    Name: {{ order_group['user']['fullname'] }} |
+                    Date: {{ order_group['order']['created_at'] }}
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Quantity</th>
+                            <th>Price</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in order_group['items'] %}
+                        <tr>
+                            <td>{{ item['product_name'] }}</td>
+                            <td>{{ item['quantity'] }}</td>
+                            <td>₱{{ item['price'] }}</td>
+                            <td class="status-cell">
+                                <select class="status-select" data-id="{{ order_group['order']['id'] }}">
+                                    <option value="pending" {% if status.lower() == 'pending' %}selected{% endif %}>Pending</option>
+                                    <option value="approved" {% if status.lower() == 'approved' %}selected{% endif %}>Approved</option>
+                                    <option value="to_ship" {% if status.lower() == 'to_ship' %}selected{% endif %}>To Ship</option>
+                                    <option value="to_receive" {% if status.lower() == 'to_receive' %}selected{% endif %}>To Receive</option>
+                                </select>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+                <div class="order-total">
+                    Total: ₱{{ order_group['order']['total'] }}
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No orders yet.</p>
+    {% endif %}
+</div>
+
+<!-- JavaScript -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll(".status-select").forEach(select => {
+        select.addEventListener("change", () => {
+            const orderId = select.dataset.id;
+            const newStatus = select.value;
+
+            // Send status update to server
+            fetch(`/seller/orders/update_status/${orderId}`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ status: newStatus })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.message) {
+                    // Optional: show a small notification instead of alert
+                    console.log(data.message);
+                } else if (data.error) {
+                    alert("Error: " + data.error);
+                }
+            })
+            .catch(err => {
+                console.error(err);
+                alert("Something went wrong!");
+            });
+        });
+    });
+});
+
+</script>
+
+<footer class="footer">
+    © 2025 Purely Handmade Crochet | All Rights Reserved.
+</footer>
+
+</body>
+</html>

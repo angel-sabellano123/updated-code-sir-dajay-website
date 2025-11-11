@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="9e1043b9-266a-4d69-b2e8-b994d86ea157" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/static/account.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/admin_dashboard.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/seller_extra.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/account.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/add_product.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/admin_dashboard.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/coins.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/pay_with_shopeepay.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/seller_earnings.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/seller_messages.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/seller_notifications.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/seller_products.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/seller_reviews.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/seller_settings.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/shopeepay.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/spaylater.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/to_pay.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/to_rate.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/to_receive.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/to_ship.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/vouchers.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app.py" beforeDir="false" afterPath="$PROJECT_DIR$/app.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/database.db" beforeDir="false" afterPath="$PROJECT_DIR$/database.db" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/admin_approved_order.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/seller_approved_order.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/admindashboard.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/sellerdashboard.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/landingpage.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/landingpage.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/matcart.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/matcart.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/my_orders.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/my_orders.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/admin_approved_orders.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/seller_approved_orders.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/admindashboard.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/sellerdashboard.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/landingpage.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/landingpage.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/login.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/login.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/matcart.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/matcart.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/my_orders.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/my_orders.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/register.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/register.html" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="HTML File" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 0
+}</component>
+  <component name="ProjectId" id="34eVtX9wbjpGBmYTzih7PVC2UfE" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;DefaultHtmlFileTemplate&quot;: &quot;HTML File&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;Python.app.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/Administrator/OneDrive - Cebu Institute of Technology University/Desktop/database angel/system/sampsamp&quot;
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\Administrator\OneDrive - Cebu Institute of Technology University\Desktop\database angel\system\sampsamp\templates" />
+    </key>
+  </component>
+  <component name="RunManager">
+    <configuration name="app" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+      <module name="sampsamp" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/app.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Python.app" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-python-sdk-7e47963ff851-f0eec537fc84-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-252.23892.515" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="9e1043b9-266a-4d69-b2e8-b994d86ea157" name="Changes" comment="" />
+      <created>1761574244253</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1761574244253</updated>
+    </task>
+    <servers />
+  </component>
+</project>

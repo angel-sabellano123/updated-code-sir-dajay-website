@@ -1,0 +1,151 @@
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background-color: white;
+  color: black;
+}
+
+.header {
+  background: linear-gradient(90deg,brown);
+  color: black;
+  padding: 18px;
+  text-align: center;
+  font-size: 26px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 70px;
+  bottom: 0;
+  width: 220px;
+  background: gray;
+  padding-top: 15px;
+}
+
+.sidebar a {
+  display: block;
+  color: white;
+  text-decoration: none;
+  padding: 12px 18px;
+  font-weight: 500;
+  transition: background 0.3s;
+}
+
+.sidebar a:hover {
+  background-color: brown;
+}
+
+.main-content {
+  margin-left: 240px;
+  padding: 25px;
+}
+
+h2 {
+  color: black;
+  margin-bottom: 15px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  margin-bottom: 25px;
+}
+
+th, td {
+  border: 1px solid #ddd;
+  text-align: center;
+  padding: 10px;
+}
+
+th {
+  background-color: brown;
+}
+
+.approve-btn {
+  background-color: #2eb82e;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 5px;
+  text-decoration: none;
+}
+
+.approve-btn:hover {
+  background-color: #248f24;
+}
+
+.download-btn {
+  background-color: #4b3f72;
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-right: 10px;
+}
+
+.download-btn:hover {
+  background-color: #32285c;
+}
+
+.settings-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.settings-list li {
+  background: #fff;
+  padding: 10px;
+  margin: 6px 0;
+  border-left: 5px solid #4b3f72;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.card {
+  background-color: white;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.card h3 {
+  margin: 0;
+  color: #4b3f72;
+}
+
+.card p {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.section {
+  display: none;
+}
+
+.active-section {
+  display: block;
+}
+
+.footer {
+  text-align: center;
+  background: brown;
+  color: white;
+  padding: 10px;
+  position: fixed;
+  bottom: 0;
+  left: 240px;
+  right: 0;
+  font-size: 14px;
+}

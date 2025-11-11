@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Approved Orders</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='seller_approved_order.css') }}">
+</head>
+<body>
+  <!-- Header -->
+  <div class="header">
+    <h1>Approved Orders</h1>
+    <div class="nav-links">
+      <!-- Fixed back link for seller -->
+      <a href="{{ url_for('seller_orders') }}" class="nav-btn">⬅ Back to All Orders</a>
+      <a href="{{ url_for('logout') }}" class="nav-btn">Logout</a>
+    </div>
+  </div>
+
+  <!-- Container -->
+  <div class="container">
+    <h2>List of Approved Orders</h2>
+    <div id="ordersContainer"></div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    © 2025 Purely Handmade Seller Panel
+  </div>
+
+  <script>
+    async function loadApprovedOrders() {
+      // Use seller API
+      const res = await fetch("/api/seller/approved_orders");
+      const data = await res.json();
+
+      const container = document.getElementById("ordersContainer");
+      container.innerHTML = "";
+
+      if (data.status === "success" && data.orders.length > 0) {
+        data.orders.forEach(entry => {
+          const card = document.createElement("div");
+          card.classList.add("order-card");
+
+          let itemsHTML = "";
+          entry.items.forEach(i => {
+            itemsHTML += `<li>${i.product_name} - ₱${i.price} × ${i.quantity}</li>`;
+          });
+
+          card.innerHTML = `
+            <div class="order-header">
+              Order #${entry.order.id} — <strong>${entry.order.user_name}</strong>
+            </div>
+
+            <p><strong>Total:</strong> ₱${entry.order.total}</p>
+            <p><strong>Status:</strong> <span class="status-text" id="status-${entry.order.id}">${entry.order.status}</span></p>
+            <ul>${itemsHTML}</ul>
+          `;
+          container.appendChild(card);
+        });
+      } else {
+        container.innerHTML = "<p>No approved orders yet.</p>";
+      }
+    }
+
+    loadApprovedOrders();
+  </script>
+</body>
+</html>

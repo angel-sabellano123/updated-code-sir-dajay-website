@@ -1,0 +1,119 @@
+/* -------------------- General Styles -------------------- */
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #fffaf5;
+  color: #333;
+}
+
+/* -------------------- Header -------------------- */
+.header {
+  position: relative;
+  background-color: brown;
+  color: white;
+  text-align: center;
+  padding: 20px 0;
+}
+
+.header-content h1 {
+  margin: 0;
+  font-size: 26px;
+}
+
+.header-content p {
+  margin: 5px 0 0;
+  font-size: 14px;
+}
+
+/* -------------------- Back Button -------------------- */
+.back-btn {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: brown;
+  color: black;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 8px 15px;
+  border-radius: 20px;
+  transition: 0.3s;
+}
+
+.back-btn:hover {
+  background-color: gray;
+}
+
+/* -------------------- Container -------------------- */
+.container {
+  width: 90%;
+  max-width: 900px;
+  margin: 20px auto;
+  background: #fff;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* -------------------- Table Styles -------------------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+th, td {
+  border-bottom: 1px solid #ddd;
+  text-align: center;
+  padding: 10px;
+}
+
+th {
+  background-color: #ffe0b2;
+  color: #333;
+}
+
+tr:hover {
+  background-color: #fff3e0;
+}
+
+/* -------------------- Total Section -------------------- */
+.total {
+  text-align: right;
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+/* -------------------- Buttons -------------------- */
+.buttons {
+  text-align: right;
+}
+
+.buttons button {
+  background-color: #ff7043;
+  border: none;
+  padding: 10px 20px;
+  color: white;
+  font-size: 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.buttons button:hover {
+  background-color: #e64a19;
+}
+
+/* -------------------- Footer -------------------- */
+.footer {
+  text-align: center;
+  padding: 15px;
+  background-color: brown;
+  color: white;
+  margin-top: 40px;
+  font-size: 14px;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+}

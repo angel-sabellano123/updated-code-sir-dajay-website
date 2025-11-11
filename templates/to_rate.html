@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Rate - My Purchases</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='account.css') }}">
+</head>
+<body>
+    <header class="header">
+        <div class="logo">PURELY HANDMADE</div>
+        <nav class="nav-links">
+            <a href="{{ url_for('account') }}" class="btn back-btn">Back to Account</a>
+        </nav>
+    </header>
+
+    <main class="purchases-container">
+        <h1>To Rate</h1>
+        {% if to_rate_items %}
+            <ul class="purchase-list">
+                {% for item in to_rate_items %}
+                <li class="purchase-item">
+                    <img src="{{ url_for('static', filename=item.image) }}" alt="{{ item.name }}">
+                    <div class="purchase-info">
+                        <p class="item-name">{{ item.name }}</p>
+                        <form action="{{ url_for('submit_rating', item_id=item.id) }}" method="POST">
+                            <label for="rating">Rate this item:</label>
+                            <select name="rating" required>
+                                <option value="">Select</option>
+                                <option value="1">1 ⭐</option>
+                                <option value="2">2 ⭐</option>
+                                <option value="3">3 ⭐</option>
+                                <option value="4">4 ⭐</option>
+                                <option value="5">5 ⭐</option>
+                            </select>
+                            <button type="submit" class="btn rate-btn">Submit</button>
+                        </form>
+                    </div>
+                </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No items to rate.</p>
+        {% endif %}
+    </main>
+
+<footer class="footer">
+        © 2025 by Angel Sabellano | Purely Handmade Crochet
+    </footer>
+</body>
+</html>

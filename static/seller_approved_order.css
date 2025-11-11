@@ -1,0 +1,116 @@
+/* -------------------- General Styles -------------------- */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #fff;
+    color: #000;
+}
+
+/* -------------------- Header -------------------- */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 25px;
+    background-color: brown;
+    color: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 1.5em;
+}
+
+.nav-links {
+    display: flex;
+    gap: 10px;
+}
+
+.nav-btn {
+    text-decoration: none;
+    color: white;
+    background-color: brown;
+    padding: 6px 14px;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.nav-btn:hover {
+    background-color: #a0522d;
+}
+
+/* -------------------- Container -------------------- */
+.container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+h2 {
+    text-align: center;
+    color: brown;
+    margin-bottom: 30px;
+}
+
+/* -------------------- Order Cards -------------------- */
+.order-card {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    padding: 20px;
+    margin-bottom: 25px;
+    border-left: 5px solid brown;
+    transition: transform 0.2s ease;
+}
+
+.order-card:hover {
+    transform: translateY(-3px);
+}
+
+.order-header {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: brown;
+    margin-bottom: 10px;
+}
+
+/* -------------------- Status -------------------- */
+.status-approved {
+    color: brown;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* -------------------- Footer -------------------- */
+.footer {
+    text-align: center;
+    padding: 15px;
+    background-color: brown;
+    color: white;
+    margin-top: 30px;
+    font-size: 0.9em;
+}
+
+/* -------------------- Responsive -------------------- */
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+    }
+
+    .order-card {
+        padding: 15px;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    h2 {
+        font-size: 1.1em;
+    }
+}

@@ -1,0 +1,184 @@
+/* -------------------- Navigation -------------------- */
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.nav-links .nav-btn {
+    color: #fff;
+    text-decoration: none;
+    background-color: #8b4513;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.2s;
+    display: inline-block;
+}
+
+.nav-links .nav-btn:hover {
+    background-color: #a0522d;
+    transform: translateY(-2px);
+}
+
+.nav-links .nav-btn.active {
+    background-color: #6b3e26;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+.nav-links .logout-btn {
+    color: #fff;
+    text-decoration: none;
+    background-color: #c0392b;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.2s;
+    display: inline-block;
+}
+
+.nav-links .logout-btn:hover {
+    background-color: #e74c3c;
+    transform: translateY(-2px);
+}
+
+/* -------------------- Responsive -------------------- */
+@media (max-width: 768px) {
+    .nav-links {
+        flex-direction: column;
+        gap: 6px;
+    }
+}
+
+/* -------------------- My Products Page -------------------- */
+
+/* Page title */
+h1 {
+    text-align: center;
+    margin-top: 30px;
+    color: #8b4513;
+}
+
+/* Products list container */
+.products-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    margin: 30px;
+}
+
+/* Individual product card */
+.product-card {
+    background-color: #f9f9f9;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    width: 250px;
+    text-align: center;
+    font-weight: bold;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.product-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* No products message */
+.no-products {
+    text-align: center;
+    margin-top: 20px;
+    font-style: italic;
+    color: #555;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    margin: 40px 0 20px;
+    color: brown;
+    font-size: 14px;
+}
+
+/* -------------------- Add Product Form Styling -------------------- */
+.add-product-form {
+    max-width: 500px;
+    margin: 40px auto;
+    background-color: #f9f9f9;
+    padding: 25px 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.add-product-form label {
+    font-weight: bold;
+    color: #333;
+}
+
+.add-product-form input,
+.add-product-form textarea {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    width: 100%;
+    box-sizing: border-box;
+    transition: border-color 0.3s, box-shadow 0.2s;
+}
+
+.add-product-form input:focus,
+.add-product-form textarea:focus {
+    outline: none;
+    border-color: #8b4513;
+    box-shadow: 0 0 5px rgba(139,69,19,0.5);
+}
+
+.add-product-form button {
+    padding: 12px;
+    background-color: brown;
+    color: #fff;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.add-product-form button:hover {
+    background-color: gray;
+    transform: translateY(-2px);
+}
+
+/* -------------------- Back Button in Header -------------------- */
+.back-btn-header {
+    color: #fff;
+    background-color: brown;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.2s;
+    margin-left: 20px;
+}
+
+.back-btn-header:hover {
+    background-color: gray;
+    transform: translateY(-2px);
+}
+
+/* Ensure header items are aligned horizontally */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    background-color: brown;
+    color: #fff;
+    padding: 15px 30px;
+}

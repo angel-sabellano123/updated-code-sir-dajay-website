@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Purely Handmade Register</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='register.css') }}">
+</head>
+<body>
+  <div class="header">PURELY HANDMADE REGISTER</div>
+
+  <div class="container">
+    <h2>Create an Account</h2>
+
+    {% if first_user %}
+      <p style="color: blue; font-weight: bold;">Note: First registered account will automatically become Admin.</p>
+    {% endif %}
+
+    <form action="/register" method="POST">
+      <input type="text" name="fullname" placeholder="Full Name" required>
+      <input type="email" name="email" placeholder="Email Address" required>
+      <input type="text" name="address" placeholder="Home Address" required>
+      <input type="number" name="contact" placeholder="Contact Number" required>
+      <input type="password" name="password" placeholder="Password" required>
+      <input type="password" name="confirm" placeholder="Confirm Password" required>
+
+      {% if not first_user %}
+      <select name="role" required>
+        <option value="client">Client (Buyer)</option>
+        <option value="seller">Seller</option>
+      </select>
+      {% endif %}
+
+      <button type="submit" class="register-button">Register</button>
+    </form>
+
+    <div class="login-text">
+      Already have an account? <a href="/login">Log in here</a>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <p style="color: green;">{{ message }}</p>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+  </div>
+
+  <div class="bottom-header">
+    © 2025 by: Angel Sabellano | Purely Handmade Crochet | Supporting Artisans, One Creation at a Time.
+  </div>
+</body>
+</html>

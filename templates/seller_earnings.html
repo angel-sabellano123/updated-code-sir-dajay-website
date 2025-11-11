@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Seller Earnings</title>
+    <!-- Main seller dashboard CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='sellerdashboard.css') }}">
+    <!-- Extra CSS for added pages -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='seller_extra.css') }}">
+</head>
+<body>
+    <!-- Header with logo + back button + navigation -->
+    <header class="header">
+        <div class="logo">PURELY HANDMADE</div>
+        <a href="{{ url_for('seller_dashboard') }}" class="back-btn-header">Back</a>
+    </header>
+
+    <!-- Page Title and Content -->
+    <div class="page-content">
+        <h1>💰 Seller Earnings</h1>
+        <p>Total approved earnings: ₱{{ total_earnings }}</p>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        © 2025 Purely Handmade Crochet | All Rights Reserved.
+    </footer>
+</body>
+</html>

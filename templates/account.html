@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account - Purely Handmade</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='account.css') }}">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">PURELY HANDMADE</div>
+        <nav class="nav-links">
+            <a href="{{ url_for('landingpage') }}" class="btn back-btn">Back</a>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="account-container">
+        <h1>My Account</h1>
+
+        {% if session.get('user_id') %}
+        <!-- Profile Section -->
+        <section class="profile-section">
+            <div class="profile-pic">
+                <img src="{{ url_for('static', filename='default-avatar.png') }}" alt="Profile Picture">
+            </div>
+            <div class="profile-info">
+                <p class="profile-name">{{ session.get('user_name', 'Unknown User') }}</p>
+                <p class="profile-email">{{ session.get('user_email', 'Not provided') }}</p>
+                <p class="profile-status">Classic Member</p>
+                <p><a href="#">Update your username</a></p>
+            </div>
+        </section>
+
+        <!-- My Purchases Section -->
+        <section class="purchases-section">
+            <h2>My Purchases</h2>
+            <div class="purchase-options">
+                <a href="{{ url_for('to_pay') }}" class="option">To Pay</a>
+                <a href="{{ url_for('to_ship') }}" class="option">To Ship</a>
+                <a href="{{ url_for('to_receive') }}" class="option">To Receive</a>
+    <a href="{{ url_for('to_rate') }}" class="option">To Rate</a>
+            </div>
+
+        </section>
+
+        <!-- Wallet Section -->
+        <section class="wallet-section">
+            <h2>My Wallet</h2>
+            <div class="wallet-items">
+                <a href="{{ url_for('shopeepay') }}" class="wallet-item">ShopeePay</a>
+                <a href="{{ url_for('coins') }}" class="wallet-item">Coins</a>
+                <a href="{{ url_for('spaylater') }}" class="wallet-item">SPayLater</a>
+                <a href="{{ url_for('vouchers') }}" class="wallet-item">Vouchers</a>
+            </div>
+
+        </section>
+
+        <!-- Account Actions -->
+        <section class="account-actions">
+            <h2>Account Options</h2>
+            <div class="action-buttons">
+                <a href="{{ url_for('my_orders') }}" class="btn">My Orders</a>
+                <a href="{{ url_for('matcart') }}" class="btn">View Cart</a>
+                <button class="btn" onclick="showSection('wishlist')">Wishlist</button>
+                <button class="btn" onclick="showSection('settings')">Settings</button>
+            </div>
+        </section>
+
+        <!-- Hidden Sections -->
+        <section id="wishlist" class="section">
+            <h3>My Wishlist</h3>
+            <p>No items yet in your wishlist.</p>
+        </section>
+
+        <section id="settings" class="section">
+            <h3>Account Settings</h3>
+            <form>
+                <label>Full Name:</label><br>
+                <input type="text" value="{{ session.get('user_name', '') }}"><br><br>
+                <label>Email:</label><br>
+                <input type="email" value="{{ session.get('user_email', '') }}"><br><br>
+                <label>Phone:</label><br>
+                <input type="text" value="{{ session.get('user_phone', '') }}"><br><br>
+                <button type="submit" class="btn">Save Changes</button>
+            </form>
+        </section>
+
+        {% else %}
+        <p>Please <a href="{{ url_for('login') }}">log in</a> to view your account details.</p>
+        {% endif %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        © 2025 by Angel Sabellano | Purely Handmade Crochet
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(sec => sec.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+        }
+    </script>
+</body>
+</html>

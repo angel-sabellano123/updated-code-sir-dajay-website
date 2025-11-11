@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pay with ShopeePay</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='account.css') }}">
+</head>
+<body>
+    <h1>Processing Payment...</h1>
+    <p>Your ShopeePay balance will be used for this transaction.</p>
+    <a href="{{ url_for('shopeepay') }}">Back to Wallet</a>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Seller Notifications</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='sellerdashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='seller_extra.css') }}">
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+    <div class="logo">PURELY HANDMADE</div>
+    <a href="{{ url_for('seller_dashboard') }}" class="back-btn-header">Back</a>
+</header>
+
+<h1>🔔 Seller Notifications</h1>
+
+{% if notifications %}
+    <ul class="notifications-list">
+    {% for n in notifications %}
+        <li>{{ n.message }} - {{ n.created_at }}</li>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>No notifications yet.</p>
+{% endif %}
+
+<!-- Footer -->
+<footer class="footer">
+    © 2025 Purely Handmade Crochet | All Rights Reserved.
+</footer>
+
+</body>
+</html>

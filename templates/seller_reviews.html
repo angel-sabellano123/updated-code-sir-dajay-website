@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Seller Reviews</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='sellerdashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='seller_extra.css') }}">
+</head>
+<body>
+    <!-- Header with logo + back button + navigation -->
+    <header class="header">
+        <div class="logo">PURELY HANDMADE</div>
+        <a href="{{ url_for('seller_dashboard') }}" class="back-btn-header">Back</a>
+    </header>
+
+    <div class="page-content">
+        <h1>⭐ Seller Reviews</h1>
+        {% if reviews %}
+            <ul class="reviews-list">
+                {% for r in reviews %}
+                    <li class="review-card">
+                        <strong>{{ r.product_name }}</strong> by {{ r.customer_name }}<br>
+                        Rating: {{ r.rating }} ⭐<br>
+                        "{{ r.comment }}"
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="no-reviews">No reviews yet.</p>
+        {% endif %}
+    </div>
+
+    <footer class="footer">
+        © 2025 Purely Handmade Crochet | All Rights Reserved.
+    </footer>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Purely Handmade - Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='homepage.css') }}">
+
+  <style>
+body {
+  <p style="background-image: url('bg.jpg');">
+}
+</style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="brand">PURELY HANDMADE</div>
+        <div>
+            <a href="/aboutus?from=homepage" class="btn">About Us</a>
+
+        </div>
+    </div>
+
+    <div class="main-content">
+        <h1>Discover the Beauty of Handmade</h1>
+        <p>Support artisans and find unique handcrafted products made with love.</p>
+        <div class="buttons">
+            <a href="{{ url_for('login') }}" class="btn">Log In</a>
+            <a href="{{ url_for('register') }}" class="btn">Register</a>
+        </div>
+    </div>
+
+    <div class="footer">
+        © 2025 by: Angel Sabellano | Purely Handmade Crochet | Supporting Artisans, One Creation at a Time.
+    </div>
+
+</body>
+</html>

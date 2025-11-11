@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Seller Products</title>
+    <!-- Dashboard CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='sellerdashboard.css') }}">
+    <!-- Extra CSS for My Products page -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='seller_extra.css') }}">
+</head>
+<body>
+    <!-- Header with logo + back button -->
+    <header class="header">
+        <div class="logo">PURELY HANDMADE</div>
+        <a href="{{ url_for('seller_dashboard') }}" class="back-btn-header">Back</a>
+    </header>
+
+    <!-- Page Title -->
+    <h1>My Products</h1>
+
+    <!-- Products List -->
+    {% if products %}
+        <ul class="products-list">
+        {% for p in products %}
+            <li class="product-card">{{ p['name'] }} - ₱{{ p['price'] }}</li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p class="no-products">No products found.</p>
+    {% endif %}
+
+    <!-- Footer -->
+    <footer class="footer">
+        © 2025 Purely Handmade Crochet | All Rights Reserved.
+    </footer>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coins</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='account.css') }}">
+</head>
+<body>
+    <header class="header">
+        <div class="logo">PURELY HANDMADE</div>
+        <nav class="nav-links">
+            <a href="{{ url_for('account') }}" class="btn back-btn">Back to Account</a>
+        </nav>
+    </header>
+
+    <main class="wallet-container">
+        <h1>Coins</h1>
+        <p>Coins Balance: {{ coins_balance }} Coins</p>
+        <div class="wallet-actions">
+            <a href="{{ url_for('redeem_coins') }}" class="btn">Redeem Coins</a>
+            <a href="{{ url_for('earn_coins') }}" class="btn">Earn Coins</a>
+        </div>
+        {% if coin_history %}
+        <h2>Coins History</h2>
+        <ul class="transaction-list">
+            {% for txn in coin_history %}
+            <li>{{ txn.date }} - {{ txn.description }} - {{ txn.coins }} Coins</li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p>No coin activities yet.</p>
+        {% endif %}
+    </main>
+
+    <footer class="footer">
+        © 2025 by Angel Sabellano | Purely Handmade Crochet
+    </footer>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Seller Messages</title>
+    <!-- Link to the main seller dashboard CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='sellerdashboard.css') }}">
+    <!-- Link to the extra CSS for added pages -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='seller_extra.css') }}">
+</head>
+<body>
+    <!-- Header with logo + back button + navigation -->
+    <header class="header">
+        <div class="logo">PURELY HANDMADE</div>
+        <a href="{{ url_for('seller_dashboard') }}" class="back-btn-header">Back</a>
+    </header>
+
+    <!-- Page Title -->
+    <h1>💬 Messages</h1>
+
+    <!-- Content -->
+    <div class="page-content">
+        <p>This is your messages page (you can view customer chats or inquiries here).</p>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        © 2025 Purely Handmade Crochet | All Rights Reserved.
+    </footer>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Pay - My Purchases</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='account.css') }}">
+</head>
+<body>
+    <header class="header">
+        <div class="logo">PURELY HANDMADE</div>
+        <nav class="nav-links">
+            <a href="{{ url_for('account') }}" class="btn back-btn">Back to Account</a>
+        </nav>
+    </header>
+
+    <main class="purchases-container">
+        <h1>To Pay</h1>
+        {% if to_pay_items %}
+            <ul class="purchase-list">
+                {% for item in to_pay_items %}
+                <li class="purchase-item">
+                    <img src="{{ url_for('static', filename=item.image) }}" alt="{{ item.name }}">
+                    <div class="purchase-info">
+                        <p class="item-name">{{ item.name }}</p>
+                        <p class="item-price">₱{{ item.price }}</p>
+                        <a href="{{ url_for('pay_item', item_id=item.id) }}" class="btn pay-btn">Pay Now</a>
+                    </div>
+                </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No items to pay for.</p>
+        {% endif %}
+    </main>
+<footer class="footer">
+        © 2025 by Angel Sabellano | Purely Handmade Crochet
+    </footer>
+</body>
+</html>

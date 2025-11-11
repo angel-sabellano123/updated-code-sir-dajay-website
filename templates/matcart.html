@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Your Cart</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='matcart.css') }}">
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <a href="{{ url_for('add_product') }}" class="back-btn">Back</a>
+    <div class="header-content">
+      <h1>Purely Handmade Crochet</h1>
+      <p>Supporting Artisans, One Creation at a Time</p>
+    </div>
+  </div>
+
+  <!-- Cart Content -->
+  <div class="container">
+    <h2>🧺 Your Shopping Cart</h2>
+
+    {% if items %}
+    <form action="{{ url_for('checkout') }}" method="GET">
+      <table>
+        <tr>
+          <th>Select</th>
+          <th>Item Name</th>
+          <th>Price</th>
+          <th>Quantity</th>
+          <th>Subtotal</th>
+        </tr>
+        {% for item in items %}
+        <tr>
+          <td><input type="checkbox" name="item_{{ item['product_id'] }}_selected" value="1" checked></td>
+          <td>{{ item['product_name'] }}</td>
+          <td>₱{{ '%.2f'|format(item['price']) }}</td>
+          <td><input type="number" name="item_{{ item['product_id'] }}_qty" value="{{ item['quantity'] }}" min="1"></td>
+          <td>₱{{ '%.2f'|format(item['price'] * item['quantity']) }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+
+      <div class="total">
+        <strong>Total:</strong> ₱{{ '%.2f'|format(total) }}
+      </div>
+
+      <div class="buttons">
+        <button type="submit">Buy Now</button>
+      </div>
+    </form>
+
+    {% else %}
+      <p style="text-align:center;">Your cart is empty.</p>
+    {% endif %}
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>© 2025 by: Angel Sabellano | Purely Handmade Crochet</p>
+  </div>
+
+</body>
+</html>
