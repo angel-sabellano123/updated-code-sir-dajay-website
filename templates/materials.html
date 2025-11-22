@@ -9,7 +9,16 @@
 
   <!-- Header -->
   <div class="header">
-    HANDMADE CROCHET
+    <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+      <div>HANDMADE CROCHET</div>
+      <div style="display: flex; gap: 10px;">
+        <a href="{{ url_for('landingpage') }}" style="color: white; text-decoration: none; padding: 5px 10px; background: rgba(255,255,255,0.2); border-radius: 3px;">Home</a>
+        {% if session.get('user_id') %}
+        <a href="{{ url_for('matcart') }}" style="color: white; text-decoration: none; padding: 5px 10px; background: rgba(255,255,255,0.2); border-radius: 3px;">Cart</a>
+        <a href="{{ url_for('account') }}" style="color: white; text-decoration: none; padding: 5px 10px; background: rgba(255,255,255,0.2); border-radius: 3px;">Account</a>
+        {% endif %}
+      </div>
+    </div>
   </div>
 
   <!-- Main Content -->

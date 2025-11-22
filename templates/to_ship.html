@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>To Ship - My Purchases</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='account.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='to_ship.css') }}">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 </head>
 <body>
     <header class="header">
@@ -16,25 +17,76 @@
 
     <main class="purchases-container">
         <h1>To Ship</h1>
-        {% if to_ship_items %}
-            <ul class="purchase-list">
-                {% for item in to_ship_items %}
-                <li class="purchase-item">
-                    <img src="{{ url_for('static', filename=item.image) }}" alt="{{ item.name }}">
-                    <div class="purchase-info">
-                        <p class="item-name">{{ item.name }}</p>
-                        <p class="item-status">Preparing to ship</p>
-                        <p class="item-address">{{ item.shipping_address }}</p>
-                    </div>
-                </li>
-                {% endfor %}
-            </ul>
+
+        {% if orders %}
+            {% for order_group in orders %}
+            <div class="order-card" id="order-{{ order_group['order']['id'] }}">
+                <div class="order-header">
+                    <strong>Order #{{ order_group['order']['id'] }}</strong> |
+                    Customer: {{ order_group['user']['fullname'] }} |
+                    Date: {{ order_group['order']['created_at'] }}
+                </div>
+
+                <ul class="purchase-list">
+                    {% for item in order_group['items'] %}
+                    <li class="purchase-item">
+
+                        <!-- IMAGE DISPLAY (IMPORTANT!) -->
+                        <img class="item-img" src="{{ url_for('static', filename='images/' + item['image']) }}"
+                             alt="{{ item['product_name'] }}">
+
+                        <div class="purchase-info">
+                            <p class="item-name">{{ item['product_name'] }}</p>
+                            <p>Quantity: {{ item['quantity'] }} | Price: ₱{{ item['price'] }}</p>
+                            <p class="item-address">Shipping to: {{ order_group['order'].get('shipping_address', 'N/A') }}</p>
+                        </div>
+                    </li>
+                    {% endfor %}
+                </ul>
+
+                <div class="order-total">Total: ₱{{ order_group['order']['total'] }}</div>
+
+                {% if session.get('role') == 'seller' %}
+                <button class="ship-btn" data-order="{{ order_group['order']['id'] }}">
+                    Mark as Shipped
+                </button>
+                {% endif %}
+            </div>
+            {% endfor %}
         {% else %}
             <p>No items to ship yet.</p>
         {% endif %}
     </main>
-<footer class="footer">
+
+    <footer class="footer">
         © 2025 by Angel Sabellano | Purely Handmade Crochet
     </footer>
+
+
+    {% if session.get('role') == 'seller' %}
+    <script>
+        $(document).ready(function() {
+            $(".ship-btn").click(function() {
+                var orderId = $(this).data("order");
+                var btn = $(this);
+
+                $.ajax({
+                    url: "/seller/orders/update_status/" + orderId,
+                    type: "POST",
+                    contentType: "application/json",
+                    data: JSON.stringify({ status: "shipped" }),
+                    success: function(response) {
+                        alert(response.message);
+                        btn.prop("disabled", true).text("Shipped");
+                    },
+                    error: function(xhr) {
+                        alert("Error: " + (xhr.responseJSON?.error || "Something went wrong!"));
+                    }
+                });
+            });
+        });
+    </script>
+    {% endif %}
+
 </body>
 </html>

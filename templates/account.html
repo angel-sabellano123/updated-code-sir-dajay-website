@@ -23,7 +23,13 @@
         <!-- Profile Section -->
         <section class="profile-section">
             <div class="profile-pic">
-                <img src="{{ url_for('static', filename='default-avatar.png') }}" alt="Profile Picture">
+                <img
+                    src="{{ session.get('user_avatar', url_for('static', filename='default-avatar.png')) }}"
+                    alt="Profile Picture"
+                    id="profileImage"
+                    onclick="uploadAvatar()"
+                    style="cursor:pointer;"
+                >
             </div>
             <div class="profile-info">
                 <p class="profile-name">{{ session.get('user_name', 'Unknown User') }}</p>
@@ -38,11 +44,13 @@
             <h2>My Purchases</h2>
             <div class="purchase-options">
                 <a href="{{ url_for('to_pay') }}" class="option">To Pay</a>
-                <a href="{{ url_for('to_ship') }}" class="option">To Ship</a>
+                {% if session.get('role') == 'seller' %}
+                <a href="{{ url_for('seller_to_ship') }}" class="option">To Ship</a>
+                {% else %}
+                <a href="{{ url_for('my_orders') }}?status=to_ship" class="option">To Ship</a>
+                {% endif %}
                 <a href="{{ url_for('to_receive') }}" class="option">To Receive</a>
-    <a href="{{ url_for('to_rate') }}" class="option">To Rate</a>
             </div>
-
         </section>
 
         <!-- Wallet Section -->
@@ -50,23 +58,10 @@
             <h2>My Wallet</h2>
             <div class="wallet-items">
                 <a href="{{ url_for('shopeepay') }}" class="wallet-item">ShopeePay</a>
-                <a href="{{ url_for('coins') }}" class="wallet-item">Coins</a>
-                <a href="{{ url_for('spaylater') }}" class="wallet-item">SPayLater</a>
                 <a href="{{ url_for('vouchers') }}" class="wallet-item">Vouchers</a>
             </div>
-
         </section>
 
-        <!-- Account Actions -->
-        <section class="account-actions">
-            <h2>Account Options</h2>
-            <div class="action-buttons">
-                <a href="{{ url_for('my_orders') }}" class="btn">My Orders</a>
-                <a href="{{ url_for('matcart') }}" class="btn">View Cart</a>
-                <button class="btn" onclick="showSection('wishlist')">Wishlist</button>
-                <button class="btn" onclick="showSection('settings')">Settings</button>
-            </div>
-        </section>
 
         <!-- Hidden Sections -->
         <section id="wishlist" class="section">
@@ -87,6 +82,9 @@
             </form>
         </section>
 
+        <!-- Hidden file input for avatar upload -->
+        <input type="file" id="avatarInput" accept="image/*" style="display:none;" onchange="submitAvatar()">
+
         {% else %}
         <p>Please <a href="{{ url_for('login') }}">log in</a> to view your account details.</p>
         {% endif %}
@@ -103,6 +101,34 @@
             const sections = document.querySelectorAll('.section');
             sections.forEach(sec => sec.classList.remove('active'));
             document.getElementById(sectionId).classList.add('active');
+        }
+
+        function uploadAvatar() {
+            document.getElementById('avatarInput').click();
+        }
+
+        function submitAvatar() {
+            const fileInput = document.getElementById('avatarInput');
+            const file = fileInput.files[0];
+            if (!file) return;
+
+            const formData = new FormData();
+            formData.append('avatar', file);
+
+            fetch('/upload_avatar', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if(data.success){
+                    document.getElementById('profileImage').src = data.avatar_url;
+                    alert('Profile picture updated!');
+                } else {
+                    alert('Upload failed.');
+                }
+            })
+            .catch(err => console.error(err));
         }
     </script>
 </body>

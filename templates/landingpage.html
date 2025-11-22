@@ -22,17 +22,19 @@
             <a href="/aboutus?from=landing" class="btn">About Us</a>
 
             {% if session.get('user_id') %}
-                <a href="{{ url_for('my_orders') }}" class="btn">My Orders</a>
-                <a href="{{ url_for('account') }}" class="btn">My Account</a>
             {% else %}
                 <a href="{{ url_for('login') }}" class="btn">Login</a>
                 <a href="{{ url_for('register') }}" class="btn">Register</a>
             {% endif %}
 
-            <a href="{{ url_for('matcart') }}" class="btn cart-btn">🛒 Cart</a>
+            {% if session.get('user_id')
+            %}
 
-            {% if session.get('user_id') %}
+                <a href="{{ url_for('my_orders') }}" class="btn">My Orders</a>
+                <a href="{{ url_for('account') }}" class="btn">My Account</a>
                 <a href="{{ url_for('logout') }}" class="btn logout-btn">Logout</a>
+            {% else %}
+                <a href="{{ url_for('account') }}" class="btn">My Account</a>
             {% endif %}
         </div>
     </header>
@@ -105,6 +107,39 @@
             </a>
         </div>
     </section>
+
+    <!-- Products Section with Add to Cart -->
+    {% if session.get('user_id') %}
+    <section class="products-section" style="padding: 40px 20px; background: #f9f9f9;">
+        <h2 style="text-align: center; margin-bottom: 30px; color: #333;">Shop All Products</h2>
+        
+        <form action="{{ url_for('add_to_cart') }}" method="POST" style="max-width: 1200px; margin: 0 auto;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px;">
+                {% for p in products %}
+                <div style="border: 1px solid #ddd; border-radius: 8px; padding: 15px; background: white; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                    <div style="text-align: center; margin-bottom: 10px;">
+                        <input type="checkbox" id="item{{p.id}}" name="item_{{p.id}}_selected" value="1" style="margin-bottom: 10px;" />
+                        <label for="item{{p.id}}" style="display: block; cursor: pointer;">
+                            <img src="{{ p.image }}" alt="{{ p.name }}" style="width: 100%; height: 200px; object-fit: cover; border-radius: 4px; margin-bottom: 10px;">
+                            <div style="font-weight: bold; color: #333; margin-bottom: 5px;">{{ p.name }}</div>
+                        </label>
+                    </div>
+                    <div style="color: #666; margin-bottom: 10px;">Price: ₱{{ '%.2f'|format(p.price) }}</div>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <label style="color: #666;">Quantity:</label>
+                        <input type="number" name="item_{{p.id}}_qty" value="1" min="1" style="width: 60px; padding: 5px; border: 1px solid #ddd; border-radius: 4px;" />
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            <div style="text-align: center; margin-top: 30px;">
+                <button type="submit" style="padding: 12px 30px; background: #4CAF50; color: white; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; font-weight: bold;">
+                    Add Selected Items to Cart
+                </button>
+            </div>
+        </form>
+    </section>
+    {% endif %}
 
     <footer class="footer">
         © 2025 by: Angel Sabellano | Purely Handmade Crochet | Supporting Artisans, One Creation at a Time.

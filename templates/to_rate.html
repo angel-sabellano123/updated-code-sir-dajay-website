@@ -16,33 +16,63 @@
 
     <main class="purchases-container">
         <h1>To Rate</h1>
-        {% if to_rate_items %}
-            <ul class="purchase-list">
-                {% for item in to_rate_items %}
-                <li class="purchase-item">
-                    <img src="{{ url_for('static', filename=item.image) }}" alt="{{ item.name }}">
-                    <div class="purchase-info">
-                        <p class="item-name">{{ item.name }}</p>
-                        <form action="{{ url_for('submit_rating', item_id=item.id) }}" method="POST">
-                            <label for="rating">Rate this item:</label>
-                            <select name="rating" required>
-                                <option value="">Select</option>
-                                <option value="1">1 ⭐</option>
-                                <option value="2">2 ⭐</option>
-                                <option value="3">3 ⭐</option>
-                                <option value="4">4 ⭐</option>
-                                <option value="5">5 ⭐</option>
-                            </select>
-                            <button type="submit" class="btn rate-btn">Submit</button>
-                        </form>
-                    </div>
-                </li>
-                {% endfor %}
-            </ul>
+        {% if orders %}
+            {% for order in orders %}
+            <div class="order-card">
+                <div class="order-header">
+                    <strong>Order #{{ order['id'] }}</strong> | Date: {{ order['created_at'] }}
+                </div>
+                <ul class="purchase-list">
+                    <li class="purchase-item">
+                        <div class="purchase-info">
+                            <p class="item-name">{{ order['product_name'] }}</p>
+                            <p>Quantity: {{ order['quantity'] }} | Price: ₱{{ order['price'] }}</p>
+                            <form onsubmit="submitRating(event, {{ order['item_id'] }}, {{ order['product_id'] }})">
+                                <label for="rating">Rate this item:</label>
+                                <select name="rating" id="rating_{{ order['item_id'] }}" required>
+                                    <option value="">Select</option>
+                                    <option value="1">1 ⭐</option>
+                                    <option value="2">2 ⭐</option>
+                                    <option value="3">3 ⭐</option>
+                                    <option value="4">4 ⭐</option>
+                                    <option value="5">5 ⭐</option>
+                                </select>
+                                <textarea name="comment" placeholder="Optional comment"></textarea>
+                                <button type="submit" class="btn rate-btn">Submit Rating</button>
+                            </form>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            {% endfor %}
         {% else %}
             <p>No items to rate.</p>
         {% endif %}
     </main>
+    
+    <script>
+    function submitRating(event, itemId, productId) {
+        event.preventDefault();
+        const form = event.target;
+        const rating = form.querySelector('select[name="rating"]').value;
+        const comment = form.querySelector('textarea[name="comment"]').value;
+        
+        fetch(`/submit_rating/${itemId}`, {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({rating: rating, comment: comment, product_id: productId})
+        })
+        .then(res => res.json())
+        .then(data => {
+            if(data.success) {
+                alert('Thank you for your rating!');
+                location.reload();
+            } else {
+                alert('Error: ' + (data.error || 'Something went wrong'));
+            }
+        });
+    }
+    </script>
 
 <footer class="footer">
         © 2025 by Angel Sabellano | Purely Handmade Crochet

@@ -16,23 +16,46 @@
 
     <main class="purchases-container">
         <h1>To Receive</h1>
-        {% if to_receive_items %}
-            <ul class="purchase-list">
-                {% for item in to_receive_items %}
-                <li class="purchase-item">
-                    <img src="{{ url_for('static', filename=item.image) }}" alt="{{ item.name }}">
-                    <div class="purchase-info">
-                        <p class="item-name">{{ item.name }}</p>
-                        <p class="item-status">Shipped, waiting for delivery</p>
-                        <a href="{{ url_for('confirm_receive', item_id=item.id) }}" class="btn confirm-btn">Confirm Receipt</a>
-                    </div>
-                </li>
-                {% endfor %}
-            </ul>
+        {% if orders %}
+            {% for order in orders %}
+            <div class="order-card">
+                <div class="order-header">
+                    <strong>Order #{{ order['id'] }}</strong> | Date: {{ order['created_at'] }}
+                </div>
+                <ul class="purchase-list">
+                    <li class="purchase-item">
+                        <div class="purchase-info">
+                            <p class="item-name">{{ order['product_name'] }}</p>
+                            <p>Quantity: {{ order['quantity'] }} | Price: ₱{{ order['price'] }}</p>
+                            <p class="item-status">Shipped, waiting for delivery</p>
+                            <button class="btn confirm-btn" onclick="confirmReceive({{ order['id'] }})">Confirm Receipt</button>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            {% endfor %}
         {% else %}
             <p>No items to receive.</p>
         {% endif %}
     </main>
+    
+    <script>
+    function confirmReceive(orderId) {
+        fetch(`/confirm_receive/${orderId}`, {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'}
+        })
+        .then(res => res.json())
+        .then(data => {
+            if(data.success) {
+                alert('Receipt confirmed!');
+                location.reload();
+            } else {
+                alert('Error: ' + (data.error || 'Something went wrong'));
+            }
+        });
+    }
+    </script>
 <footer class="footer">
         © 2025 by Angel Sabellano | Purely Handmade Crochet
     </footer>

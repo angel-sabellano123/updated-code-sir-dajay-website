@@ -16,25 +16,51 @@
 
     <main class="purchases-container">
         <h1>To Pay</h1>
-        {% if to_pay_items %}
-            <ul class="purchase-list">
-                {% for item in to_pay_items %}
-                <li class="purchase-item">
-                    <img src="{{ url_for('static', filename=item.image) }}" alt="{{ item.name }}">
-                    <div class="purchase-info">
-                        <p class="item-name">{{ item.name }}</p>
-                        <p class="item-price">₱{{ item.price }}</p>
-                        <a href="{{ url_for('pay_item', item_id=item.id) }}" class="btn pay-btn">Pay Now</a>
-                    </div>
-                </li>
-                {% endfor %}
-            </ul>
-        {% else %}
-            <p>No items to pay for.</p>
-        {% endif %}
+        <ul id="purchase-list" class="purchase-list"></ul>
+        <p id="no-items-msg" style="display:none;">No items to pay for.</p>
     </main>
-<footer class="footer">
+
+    <footer class="footer">
         © 2025 by Angel Sabellano | Purely Handmade Crochet
     </footer>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+        const listEl = document.getElementById("purchase-list");
+        const noItemsEl = document.getElementById("no-items-msg");
+
+        try {
+            const response = await fetch("/api/to_pay_items");
+            const items = await response.json();
+
+            if(items.length === 0){
+                noItemsEl.style.display = "block";
+                return;
+            }
+
+            items.forEach(item => {
+                const li = document.createElement("li");
+                li.className = "purchase-item";
+
+                // Image Path Fix
+                const imgPath = `{{ url_for('static', filename='') }}${item.image}`;
+
+                li.innerHTML = `
+                    <img src="${imgPath}" alt="${item.name}" class="product-img">
+                    <div class="purchase-info">
+                        <p class="item-name">${item.name}</p>
+                        <p class="item-price">₱${(item.price * item.quantity).toFixed(2)}</p>
+                        <a href="/pay_item/${item.item_id}" class="btn pay-btn">Pay Now</a>
+                    </div>
+                `;
+                listEl.appendChild(li);
+            });
+        } catch (err) {
+            console.error(err);
+            noItemsEl.textContent = "Failed to load items.";
+            noItemsEl.style.display = "block";
+        }
+    });
+    </script>
 </body>
 </html>

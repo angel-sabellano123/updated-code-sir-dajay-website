@@ -78,7 +78,7 @@
           {% for product in products %}
           <tr>
             <td>{{ product.id }}</td>
-            <td>{{ product.seller }}</td>
+            <td>{{ product.seller_name or 'System' }}</td>
             <td>{{ product.name }}</td>
             <td>₱{{ product.price }}</td>
             <td>{{ product.status }}</td>

@@ -8,8 +8,13 @@
 <body>
 
 <header class="header">
-    <div class="logo">PURELY HANDMADE</div>
-    <a href="{{ url_for('landingpage') }}" class="btn">🏠 Home</a>
+    <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+      <div class="logo">PURELY HANDMADE</div>
+      <div style="display: flex; gap: 10px;">
+        <a href="{{ url_for('landingpage') }}" class="btn">Home</a>
+        <a href="{{ url_for('account') }}" class="btn">Account</a>
+      </div>
+    </div>
 </header>
 
 <main class="container">
@@ -57,22 +62,39 @@ async function loadMyOrders() {
                         <tbody>
             `;
 
+            let calculatedTotal = 0;
+            let totalQuantity = 0;
             orderGroup.items.forEach(item => {
+                // Convert to numbers to ensure proper calculation
+                const price = parseFloat(item.price) || 0;
+                const quantity = parseInt(item.quantity) || 0;
+                const subtotal = price * quantity;
+                calculatedTotal += subtotal;
+                totalQuantity += quantity;
+                
                 orderHTML += `
                     <tr>
                         <td>${item.product_name}</td>
-                        <td>${item.quantity}</td>
-                        <td>₱${item.price.toFixed(2)}</td>
-                        <td>₱${(item.price * item.quantity).toFixed(2)}</td>
+                        <td>${quantity}</td>
+                        <td>₱${price.toFixed(2)}</td>
+                        <td>₱${subtotal.toFixed(2)}</td>
                     </tr>
                 `;
             });
 
             orderHTML += `
                         </tbody>
+                        <tfoot>
+                            <tr style="background: #f5f5f5; font-weight: bold;">
+                                <td><strong>Total</strong></td>
+                                <td><strong>${totalQuantity}</strong></td>
+                                <td colspan="2"><strong>₱${(orderGroup.order.total || calculatedTotal).toFixed(2)}</strong></td>
+                            </tr>
+                        </tfoot>
                     </table>
                     <div class="order-total">
-                        <strong>Total:</strong> ₱${orderGroup.order.total.toFixed(2)}
+                        <strong>Total Quantity:</strong> ${totalQuantity} items | 
+                        <strong>Total Amount:</strong> ₱${(orderGroup.order.total || calculatedTotal).toFixed(2)}
                     </div>
                 </div>
             `;

@@ -70,7 +70,8 @@ def home():
 
 @app.route("/landingpage")
 def landingpage():
-    return render_template("landingpage.html")
+    # Pass all products to the landing page so users can add them to cart
+    return render_template("landingpage.html", products=PRODUCTS)
 
 @app.route("/materials")
 def materials():
@@ -178,11 +179,47 @@ def approve_accounts():
 
     return render_template("approve_accounts.html", users=pending_users)
 
+import os
+from werkzeug.utils import secure_filename
+
+UPLOAD_FOLDER = 'static/avatars'
+ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'gif'}
+app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
+
+def allowed_file(filename):
+    return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
+
+@app.route('/upload_avatar', methods=['POST'])
+def upload_avatar():
+    if 'user_id' not in session:
+        return {"success": False}, 401
+
+    if 'avatar' not in request.files:
+        return {"success": False}, 400
+
+    file = request.files['avatar']
+    if file.filename == '' or not allowed_file(file.filename):
+        return {"success": False}, 400
+
+    filename = secure_filename(f"user_{session['user_id']}_{file.filename}")
+    file_path = os.path.join(app.config['UPLOAD_FOLDER'], filename)
+    os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
+    file.save(file_path)
+
+    # Update session and DB
+    session['user_avatar'] = url_for('static', filename=f'avatars/{filename}')
+
+    conn = get_db_connection()
+    conn.execute("UPDATE users SET avatar=? WHERE id=?", (filename, session['user_id']))
+    conn.commit()
+    conn.close()
+
+    return {"success": True, "avatar_url": session['user_avatar']}
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
     if request.method == "POST":
-        contact = request.form["contact"]  # or email if you use email
+        contact = request.form["contact"]
         password = request.form["password"]
 
         conn = get_db_connection()
@@ -197,25 +234,35 @@ def login():
                 flash("Your account is still pending admin approval.", "warning")
                 return redirect(url_for("login"))
 
+            # Safe access using "column" in user.keys()
             session["user_id"] = user["id"]
-            session["fullname"] = user["fullname"]
-            session["role"] = user["role"]
+            session["user_name"] = user["fullname"] if "fullname" in user.keys() else "Unknown User"
+            session["user_email"] = user["email"] if "email" in user.keys() else "Not provided"
+            session["user_phone"] = user["contact"] if "contact" in user.keys() else ""
+            session["role"] = user["role"] if "role" in user.keys() else "client"
+
+            # Safe avatar handling
+            if "avatar" in user.keys() and user["avatar"]:
+                session["user_avatar"] = url_for('static', filename=f'avatars/{user["avatar"]}')
+            else:
+                session["user_avatar"] = None  # no avatar yet
 
             flash("Login successful!", "success")
 
             # Redirect based on role
-            if user["role"] == "admin":
-                return redirect(url_for("admin_dashboard"))   # ✅ admin goes here
-            elif user["role"] == "seller":
-                return redirect(url_for("seller_dashboard"))   # seller dashboard
+            role = session["role"]
+            if role == "admin":
+                return redirect(url_for("admin_dashboard"))
+            elif role == "seller":
+                return redirect(url_for("seller_dashboard"))
             else:
-                return redirect(url_for("landingpage"))       # client/home page
+                return redirect(url_for("landingpage"))
 
         else:
             flash("Invalid contact or password.", "danger")
+            return redirect(url_for("login"))
 
     return render_template("login.html")
-
 
 @app.route("/logout")
 def logout():
@@ -226,48 +273,107 @@ def logout():
 # ----------------------------
 # CART & CHECKOUT
 # ----------------------------
-@app.route("/checkout", methods=["GET", "POST"])
+@app.route('/checkout', methods=['GET', 'POST'])
 def checkout():
-    if 'user_id' not in session:
-        flash("Please log in to continue.", "warning")
+    if "user_id" not in session:
+        flash("Please login first.", "danger")
         return redirect(url_for("login"))
 
+    user_id = session["user_id"]
     conn = get_db_connection()
-    user_id = session['user_id']
-    items = conn.execute("SELECT * FROM cart WHERE user_id = ?", (user_id,)).fetchall()
-    conn.close()
+    cur = conn.cursor()
 
-    if not items:
-        flash("Your cart is empty.", "warning")
+    # Kunin cart items ng user
+    cart = cur.execute("SELECT * FROM cart WHERE user_id = ?", (user_id,)).fetchall()
+    if not cart:
+        flash("Your cart is empty!", "warning")
         return redirect(url_for("matcart"))
 
-    total = sum(item['price'] * item['quantity'] for item in items)
+    total = sum(item['price'] * item['quantity'] for item in cart)
 
-    if request.method == "POST":
-        payment = request.form["payment"]
-        fullname = request.form["fullname"]
-        contact = request.form["contact"]
-        address = request.form["address"]
+    # Get user address from database (used in both GET and error handling)
+    user_db = cur.execute("SELECT address FROM users WHERE id = ?", (user_id,)).fetchone()
+    user_address = user_db['address'] if user_db and user_db['address'] else ''
 
-        conn = get_db_connection()
-        created_at = datetime.utcnow().isoformat()
-        cur = conn.execute(
-            "INSERT INTO orders (user_id, total, status, created_at, payment_method) VALUES (?, ?, ?, ?, ?)",
-            (user_id, total, "pending", created_at, payment)
-        )
+    # GET request - show checkout form
+    if request.method == 'GET':
+        user_info = {
+            'user_name': session.get('user_name', ''),
+            'user_phone': session.get('user_phone', ''),
+            'user_email': session.get('user_email', ''),
+            'user_address': user_address
+        }
+        conn.close()
+        return render_template("checkout.html", items=cart, total=total, user=user_info)
+
+    # POST request - process checkout
+    try:
+        fullname = request.form.get('fullname', '').strip()
+        contact = request.form.get('contact', '').strip()
+        address = request.form.get('address', '').strip()
+        payment_method = request.form.get('payment', '').strip()
+
+        # Validate required fields
+        if not fullname or not contact or not address or not payment_method:
+            flash("Please fill in all required fields.", "danger")
+            user_info = {
+                'user_name': session.get('user_name', ''),
+                'user_phone': session.get('user_phone', ''),
+                'user_email': session.get('user_email', ''),
+                'user_address': user_address
+            }
+            conn.close()
+            return render_template("checkout.html", items=cart, total=total, user=user_info)
+
+        # INSERT INTO orders with shipping info
+        cur.execute("""
+            INSERT INTO orders (user_id, total, status, created_at, payment_method, shipping_fullname, shipping_contact, shipping_address)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        """, (user_id, total, "pending", datetime.now(), payment_method, fullname, contact, address))
         order_id = cur.lastrowid
-        for it in items:
-            conn.execute(
-                "INSERT INTO order_items (order_id, product_id, product_name, price, quantity) VALUES (?, ?, ?, ?, ?)",
-                (order_id, it['product_id'], it['product_name'], it['price'], it['quantity'])
-            )
-        conn.execute("DELETE FROM cart WHERE user_id = ?", (user_id,))
+
+        # INSERT INTO order_items kasama seller_id
+        for item in cart:
+            # Kunin seller_id mula sa products table
+            # Kung walang product o seller_id ay NULL, set to 0 (default/system products)
+            product = cur.execute("SELECT seller_id FROM products WHERE id = ?", (item['product_id'],)).fetchone()
+            if product and product['seller_id'] is not None:
+                seller_id = product['seller_id']
+            else:
+                seller_id = 0  # Default products from landing page
+
+            cur.execute("""
+                INSERT INTO order_items (order_id, product_id, product_name, price, quantity, seller_id)
+                VALUES (?, ?, ?, ?, ?, ?)
+            """, (order_id, item['product_id'], item['product_name'], item['price'], item['quantity'], seller_id))
+
+        # CLEAR CART
+        cur.execute("DELETE FROM cart WHERE user_id = ?", (user_id,))
+
         conn.commit()
         conn.close()
-        flash(f"Order #{order_id} placed! Total: ₱{total:.2f}.", "success")
-        return redirect(url_for("landingpage"))
 
-    return render_template("checkout.html", items=items, total=total, user=session)
+        flash("Order placed successfully!", "success")
+        return redirect(url_for("my_orders"))
+    except Exception as e:
+        conn.rollback()
+        # Re-fetch cart in case it was modified
+        conn2 = get_db_connection()
+        cart = conn2.execute("SELECT * FROM cart WHERE user_id = ?", (user_id,)).fetchall()
+        total = sum(item['price'] * item['quantity'] for item in cart) if cart else 0
+        user_db = conn2.execute("SELECT address FROM users WHERE id = ?", (user_id,)).fetchone()
+        user_address = user_db['address'] if user_db and user_db['address'] else ''
+        conn2.close()
+        
+        flash(f"An error occurred while processing your order: {str(e)}", "danger")
+        user_info = {
+            'user_name': session.get('user_name', ''),
+            'user_phone': session.get('user_phone', ''),
+            'user_email': session.get('user_email', ''),
+            'user_address': user_address
+        }
+        return render_template("checkout.html", items=cart, total=total, user=user_info)
+
 
 @app.route("/add_to_cart", methods=["POST"])
 def add_to_cart():
@@ -326,6 +432,12 @@ def update_matcart():
     conn.close()
     flash("Cart updated.", "success")
     return redirect(url_for("matcart"))
+
+
+@app.route("/wishlist")
+def wishlist():
+    return render_template("wishlist.html")
+
 
 @app.route("/search_ajax")
 def search_ajax():
@@ -388,10 +500,14 @@ def api_my_orders_status():
             "SELECT * FROM order_items WHERE order_id = ?", (order['id'],)
         ).fetchall()
 
+        # Get user info from database to ensure we have the correct name
+        user = conn.execute("SELECT fullname FROM users WHERE id = ?", (user_id,)).fetchone()
+        user_name = user['fullname'] if user else session.get('user_name', 'Unknown')
+
         orders_detail.append({
             "order": {
                 "id": order["id"],
-                "user_name": session.get("fullname", "Unknown"),  # ensure JS has user_name
+                "user_name": user_name,
                 "total": order["total"],
                 "status": order["status"],
                 "created_at": order["created_at"]
@@ -470,49 +586,126 @@ def orders():
 # ADMIN ROUTES
 # ----------------------------
 def get_seller_orders(status_filter=None):
-    """Helper to fetch seller orders with user info and items."""
     if session.get("role") != "seller":
         return []
 
+    seller_id = session.get("user_id")
     conn = get_db_connection()
-    query = "SELECT o.*, u.fullname AS customer_name FROM orders o LEFT JOIN users u ON o.user_id = u.id"
-    params = ()
+
+    # Get all orders that have items belonging to this seller OR items with seller_id = 0/NULL (default products)
+    # This ensures orders from landing page products are visible to sellers
+    query = """
+        SELECT DISTINCT o.*
+        FROM orders o
+        JOIN order_items oi ON o.id = oi.order_id
+        WHERE oi.seller_id = ? OR oi.seller_id = 0 OR oi.seller_id IS NULL
+    """
+    params = [seller_id]
+
     if status_filter:
-        query += " WHERE o.status = ?"
-        params = (status_filter,)
+        query += " AND o.status = ?"
+        params.append(status_filter)
+
     query += " ORDER BY o.created_at DESC"
 
     orders = conn.execute(query, params).fetchall()
     orders_detail = []
 
     for order in orders:
-        # Fetch order items
-        items = conn.execute(
-            "SELECT * FROM order_items WHERE order_id = ?", (order['id'],)
-        ).fetchall()
+        # Fetch items of this order for this seller OR items with seller_id = 0/NULL (default products)
+        items = conn.execute("""
+            SELECT oi.*
+            FROM order_items oi
+            WHERE oi.order_id = ? AND (oi.seller_id = ? OR oi.seller_id = 0 OR oi.seller_id IS NULL)
+        """, (order['id'], seller_id)).fetchall()
 
-        # Ensure user dictionary exists
-        user = {"fullname": order['customer_name'] or "Unknown"}
+        # Get user info for the order
+        user = conn.execute("SELECT fullname, email, contact FROM users WHERE id = ?", (order['user_id'],)).fetchone()
 
         orders_detail.append({
             "order": dict(order),
             "items": [dict(i) for i in items],
-            "user": user
+            "user": dict(user) if user else {"fullname": "Unknown", "email": "", "contact": ""}
         })
 
     conn.close()
     return orders_detail
 
 
+# ----------------------------
+# SELLER DASHBOARD – SHOW ORDERS
+# ----------------------------
+# ----------------------------
+# SELLER DASHBOARD – SHOW ORDERS
+# ----------------------------
 @app.route("/seller/dashboard")
 def seller_dashboard():
-    orders_detail = get_seller_orders()  # All orders
-    return render_template("sellerdashboard.html", orders=orders_detail)
+    if "user_id" not in session or session.get("role") != "seller":
+        flash("Access denied.", "danger")
+        return redirect(url_for("login"))
+
+    seller_id = session["user_id"]
+    conn = get_db_connection()
+
+    # Kunin LAHAT ng orders mula sa LAHAT ng users - para makita ng seller ang lahat ng orders
+    # Get ALL orders from ALL users so sellers can see all orders
+    orders_data = conn.execute("""
+        SELECT 
+            o.id AS order_id, o.status, o.created_at, o.total,
+            o.shipping_fullname, o.shipping_contact, o.shipping_address, o.payment_method,
+            u.fullname, u.email, u.contact,
+            oi.product_name, oi.quantity, oi.price, oi.seller_id
+        FROM orders o
+        JOIN users u ON o.user_id = u.id
+        JOIN order_items oi ON oi.order_id = o.id
+        ORDER BY o.created_at DESC
+    """).fetchall()
+
+    # Group per order
+    orders = []
+    order_map = {}
+    for row in orders_data:
+        oid = row["order_id"]
+        if oid not in order_map:
+            order_map[oid] = {
+                "order": {
+                    "id": oid,
+                    "status": row["status"],
+                    "created_at": row["created_at"],
+                    "total": row["total"],
+                    "shipping_fullname": row["shipping_fullname"],
+                    "shipping_contact": row["shipping_contact"],
+                    "shipping_address": row["shipping_address"],
+                    "payment_method": row["payment_method"]
+                },
+                "user": {
+                    "fullname": row["fullname"],
+                    "email": row["email"],
+                    "contact": row["contact"],
+                },
+                "items": []
+            }
+            orders.append(order_map[oid])
+
+        order_map[oid]["items"].append({
+            "product_name": row["product_name"],
+            "quantity": row["quantity"],
+            "price": row["price"],
+            "seller_id": row["seller_id"]
+        })
+
+    conn.close()
+    return render_template("sellerdashboard.html", orders=orders)
 
 
 @app.route("/seller/orders")
 def seller_orders():
-    orders_detail = get_seller_orders(status_filter=None)
+    if session.get("role") != "seller":
+        flash("Unauthorized!", "danger")
+        return redirect(url_for("landingpage"))
+
+    # Use the same helper function that properly filters by seller through products
+    orders_detail = get_seller_orders()
     return render_template("sellerdashboard.html", orders=orders_detail)
 
     # Approve single order via AJAX
@@ -543,19 +736,22 @@ from flask import request, jsonify, session
 
 @app.route("/seller/orders/update_status/<int:order_id>", methods=["POST"])
 def update_order_status(order_id):
-    if 'seller_id' not in session:
-        return jsonify({"error": "Not logged in"}), 403
+    if "user_id" not in session:
+        return jsonify({"error": "Not logged in"}), 401
 
-    new_status = request.json.get("status")
-    if new_status not in ["pending", "approved", "to_ship", "to_receive"]:
-        return jsonify({"error": "Invalid status"}), 400
+    data = request.get_json()
+    new_status = data.get("status")
 
     conn = get_db_connection()
-    conn.execute("UPDATE orders SET status = ? WHERE id = ?", (new_status, order_id))
+    conn.execute(
+        "UPDATE orders SET status = ? WHERE id = ?",
+        (new_status, order_id)
+    )
     conn.commit()
     conn.close()
 
-    return jsonify({"message": f"Order #{order_id} status updated to {new_status.capitalize()}"})
+    return jsonify({"message": "Status updated!"})
+
 
 @app.route("/seller/products")
 def seller_products():
@@ -588,13 +784,23 @@ def add_product():
     if request.method == "POST":
         name = request.form["name"]
         price = float(request.form["price"])
-        description = request.form["description"]
+        description = request.form.get("description", "")
         seller_id = session.get("user_id")
+
+        # Handle file upload if provided
+        photo_filename = None
+        if 'photo' in request.files:
+            file = request.files['photo']
+            if file and file.filename and allowed_file(file.filename):
+                photo_filename = secure_filename(f"product_{seller_id}_{file.filename}")
+                file_path = os.path.join('static/images', photo_filename)
+                os.makedirs('static/images', exist_ok=True)
+                file.save(file_path)
 
         conn = get_db_connection()
         conn.execute(
-            "INSERT INTO products (name, price, seller_id) VALUES (?, ?, ?)",
-            (name, price, seller_id)
+            "INSERT INTO products (name, price, seller_id, description, image) VALUES (?, ?, ?, ?, ?)",
+            (name, price, seller_id, description, photo_filename)
         )
         conn.commit()
         conn.close()
@@ -604,72 +810,7 @@ def add_product():
 
     return render_template("add_product.html")
 
-@app.route("/seller/messages")
-def seller_messages():
-    if session.get("role") != "seller":
-        flash("You are not authorized.", "danger")
-        return redirect(url_for("landingpage"))
 
-    return render_template("seller_messages.html")
-
-@app.route("/seller/earnings")
-def seller_earnings():
-    if session.get("role") != "seller":
-        flash("You are not authorized.", "danger")
-        return redirect(url_for("landingpage"))
-
-    user_id = session.get("user_id")
-    conn = get_db_connection()
-    total_earnings = conn.execute("""
-        SELECT SUM(o.total) AS total
-        FROM orders o
-        LEFT JOIN order_items oi ON o.id = oi.order_id
-        LEFT JOIN products p ON oi.product_id = p.id
-        WHERE p.seller_id = ? AND o.status = 'approved'
-    """, (user_id,)).fetchone()["total"] or 0
-    conn.close()
-
-    return render_template("seller_earnings.html", total_earnings=total_earnings)
-
-@app.route('/seller/reviews')
-def seller_reviews():
-    seller_id = session.get('user_id')  # logged-in seller ID
-
-    conn = get_db_connection()  # Use the same DB connection
-    cur = conn.cursor()
-
-    cur.execute('''
-        SELECT r.id AS review_id,
-               r.comment,
-               r.rating,
-               p.name AS product_name,
-               u.fullname AS customer_name
-        FROM reviews r
-        JOIN products p ON r.product_id = p.id
-        JOIN users u ON r.user_id = u.id
-        WHERE p.seller_id = ?
-        ORDER BY r.created_at DESC
-    ''', (seller_id,))
-
-    reviews = cur.fetchall()
-    conn.close()
-
-    return render_template('seller_reviews.html', reviews=reviews)
-
-@app.route("/seller/notifications")
-def seller_notifications():
-    if session.get("role") != "seller":
-        flash("You are not authorized to access this page.", "danger")
-        return redirect(url_for("landingpage"))
-
-    # Example: fetch notifications from your database if you have them
-    conn = get_db_connection()
-    notifications = conn.execute(
-        "SELECT * FROM notifications WHERE seller_id = ?", (session.get("user_id"),)
-    ).fetchall()
-    conn.close()
-
-    return render_template("seller_notifications.html", notifications=notifications)
 
 @app.route("/seller/settings")
 def seller_settings():
@@ -717,17 +858,6 @@ def api_admin_approved_orders():
     conn.close()
     return jsonify({"status": "success", "orders": orders_data})
 
-@app.route('/account')
-def account():
-    # You can render a template for user profile or account info
-    return render_template('account.html')
-
-@app.route('/wishlist')
-def wishlist():
-    if not session.get('user_id'):
-        return "Please log in to view your Wishlist."
-    return render_template('wishlist.html')  # placeholder page
-
 @app.route('/settings')
 def settings():
     if not session.get('user_id'):
@@ -738,17 +868,76 @@ def settings():
 def to_pay():
     return render_template('to_pay.html')
 
-@app.route('/to_ship')
-def to_ship():
-    return render_template('to_ship.html')
+@app.route("/api/to_pay_items")
+def api_to_pay_items():
+    # Make sure user is logged in
+    if "user_id" not in session:
+        return jsonify([])  # return empty list if not logged in
+
+    user_id = session["user_id"]
+    conn = get_db_connection()
+
+    # Fetch all order items that belong to this user and status is 'pending'
+    items = conn.execute("""
+        SELECT oi.id AS item_id, p.name, p.image, oi.price, oi.quantity
+        FROM order_items oi
+        JOIN products p ON oi.product_id = p.id
+        JOIN orders o ON oi.order_id = o.id
+        WHERE o.user_id = ? AND o.status = 'pending'
+    """, (user_id,)).fetchall()
+    conn.close()
+
+    # Convert SQLite Row objects to dicts
+    items_list = [dict(item) for item in items]
+    return jsonify(items_list)
+
+@app.route("/seller/to_ship")
+def seller_to_ship():
+    if session.get("role") != "seller":
+        flash("You are not authorized.", "danger")
+        return redirect(url_for("landingpage"))
+
+    orders_detail = get_seller_orders(status_filter="approved")  # Only approved orders
+    return render_template("to_ship.html", orders=orders_detail)
 
 @app.route('/to_receive')
 def to_receive():
-    return render_template('to_receive.html')
+    if 'user_id' not in session:
+        flash("Please log in to view your orders.", "warning")
+        return redirect(url_for("login"))
 
-@app.route('/to_rate')
-def to_rate():
-    return render_template('to_rate.html')
+    user_id = session['user_id']
+    conn = get_db_connection()
+    
+    # Get orders with status 'to_ship' or 'shipped' (items ready to receive)
+    orders = conn.execute("""
+        SELECT o.id, o.created_at, oi.product_name, oi.quantity, oi.price, oi.product_id
+        FROM orders o
+        JOIN order_items oi ON o.id = oi.order_id
+        WHERE o.user_id = ? AND o.status IN ('to_ship', 'shipped', 'to_receive')
+        ORDER BY o.created_at DESC
+    """, (user_id,)).fetchall()
+    
+    conn.close()
+    return render_template('to_receive.html', orders=orders)
+
+@app.route('/confirm_receive/<int:order_id>', methods=['POST'])
+def confirm_receive(order_id):
+    if 'user_id' not in session:
+        return jsonify({"success": False, "error": "Not logged in"}), 401
+    
+    conn = get_db_connection()
+    order = conn.execute("SELECT * FROM orders WHERE id = ? AND user_id = ?", (order_id, session['user_id'])).fetchone()
+    
+    if not order:
+        conn.close()
+        return jsonify({"success": False, "error": "Order not found"}), 404
+    
+    conn.execute("UPDATE orders SET status = 'completed' WHERE id = ?", (order_id,))
+    conn.commit()
+    conn.close()
+    
+    return jsonify({"success": True})
 
 @app.route('/shopeepay')
 def shopeepay():
@@ -779,10 +968,15 @@ def pay_with_shopeepay():
 
 # My Account route
 @app.route('/myaccount')
-def myaccount():
+def account():
     if 'user_id' not in session:
         return redirect(url_for('login'))
     return render_template('account.html')
+
+@app.route("/rate")
+def to_rate():
+    return render_template("rate.html")
+
 
 # ==== APPROVE USER ====
 @app.route('/approve_user/<int:user_id>')
@@ -884,9 +1078,16 @@ def init_db():
            contact TEXT,
            password TEXT NOT NULL,
            role TEXT DEFAULT 'user',
-           is_approved INTEGER DEFAULT 0
+           is_approved INTEGER DEFAULT 0,
+           avatar TEXT
        )
     ''')
+    
+    # Add avatar column if it doesn't exist (for existing databases)
+    try:
+        cur.execute("ALTER TABLE users ADD COLUMN avatar TEXT")
+    except sqlite3.OperationalError:
+        pass  # Column already exists
 
     # ------------------
     # PRODUCTS TABLE
@@ -900,6 +1101,16 @@ def init_db():
            status TEXT DEFAULT 'available'
        )
     ''')
+    
+    # Add description and image columns if they don't exist (for existing databases)
+    try:
+        cur.execute("ALTER TABLE products ADD COLUMN description TEXT")
+    except sqlite3.OperationalError:
+        pass  # Column already exists
+    try:
+        cur.execute("ALTER TABLE products ADD COLUMN image TEXT")
+    except sqlite3.OperationalError:
+        pass  # Column already exists
 
     # ------------------
     # Populate PRODUCTS list
@@ -936,9 +1147,26 @@ def init_db():
            status TEXT,
            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
            payment_method TEXT,
+           shipping_fullname TEXT,
+           shipping_contact TEXT,
+           shipping_address TEXT,
            FOREIGN KEY (user_id) REFERENCES users(id)
        )
     ''')
+    
+    # Add shipping columns if they don't exist (for existing databases)
+    try:
+        cur.execute("ALTER TABLE orders ADD COLUMN shipping_fullname TEXT")
+    except sqlite3.OperationalError:
+        pass  # Column already exists
+    try:
+        cur.execute("ALTER TABLE orders ADD COLUMN shipping_contact TEXT")
+    except sqlite3.OperationalError:
+        pass
+    try:
+        cur.execute("ALTER TABLE orders ADD COLUMN shipping_address TEXT")
+    except sqlite3.OperationalError:
+        pass
 
     # ------------------
     # ORDER_ITEMS TABLE
@@ -951,9 +1179,16 @@ def init_db():
            product_name TEXT,
            price REAL,
            quantity INTEGER,
+           seller_id INTEGER,
            FOREIGN KEY (order_id) REFERENCES orders(id)
        )
     ''')
+
+    # Ensure legacy databases also have seller_id column
+    try:
+        cur.execute("ALTER TABLE order_items ADD COLUMN seller_id INTEGER")
+    except sqlite3.OperationalError:
+        pass
 
     # ------------------
     # REVIEWS TABLE

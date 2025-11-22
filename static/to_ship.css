@@ -1,0 +1,116 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #fff;
+    margin: 0;
+    padding: 0;
+    color: #333;
+}
+
+.header {
+    background: #f5f5f5;
+    padding: 15px 30px;
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-weight: 600;
+    font-size: 20px;
+}
+
+.nav-links .btn {
+    padding: 8px 18px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    text-decoration: none;
+    color: #333;
+    background: white;
+    transition: 0.2s;
+}
+
+.nav-links .btn:hover {
+    background: #eee;
+}
+
+/* Main Container */
+.purchases-container {
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+/* Order Card */
+.order-card {
+    border: 1px solid #ddd;
+    background: #fafafa;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.order-header {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* Items */
+.purchase-list {
+    list-style: none;
+    padding: 0;
+}
+
+.purchase-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    margin-bottom: 12px;
+}
+
+/* IMAGE FIX */
+.item-img {
+    width: 90px;
+    height: 90px;
+    border-radius: 6px;
+    object-fit: cover;
+    border: 1px solid #ccc;
+}
+
+/* Button */
+.ship-btn {
+    background: #333;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.ship-btn:hover {
+    background: black;
+}
+
+.order-total {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.footer {
+    border-top: 1px solid #ddd;
+    background: #f5f5f5;
+    text-align: center;
+    padding: 10px;
+    margin-top: 40px;
+}

@@ -243,3 +243,129 @@ form .btn:hover {
     color: #fff;
     transform: translateY(-5px);
 }
+
+ /* CLEAN MINIMAL PAGE STYLE */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #ffffff;
+    margin: 0;
+    padding: 0;
+    color: #333;
+}
+
+h1 {
+    text-align: center;
+    font-size: 26px;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+/* HEADER */
+.header {
+    background: brown   ;
+    color: #333;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ddd;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.nav-links .btn {
+    background: white;
+    color: brown;
+    padding: 8px 18px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.nav-links .btn:hover {
+    background: #eaeaea;
+}
+
+/* PAGE CONTAINER */
+.purchases-container {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 15px;
+}
+
+/* ITEM LIST */
+.purchase-list {
+    list-style: none;
+    padding: 0;
+}
+
+/* ITEM CARD – simple */
+.purchase-item {
+    display: flex;
+    gap: 15px;
+    background: #fafafa;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 12px;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.purchase-item img {
+    width: 90px;
+    height: 90px;
+    border-radius: 6px;
+    object-fit: cover;
+    border: 1px solid #e0e0e0;
+}
+
+.purchase-info {
+    flex: 1;
+}
+
+.item-name {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.item-price {
+    font-size: 17px;
+    margin-top: 4px;
+}
+
+/* PAY BUTTON – clean style */
+.pay-btn {
+    display: inline-block;
+    padding: 8px 16px;
+    background: brown;
+    color: white;
+    border-radius: 6px;
+    font-size: 14px;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.pay-btn:hover {
+    background: pink;
+}
+
+/* NO ITEM MESSAGE */
+#no-items-msg {
+    text-align: center;
+    color: #666;
+    font-size: 16px;
+}
+
+/* FOOTER */
+.footer {
+    background: brown;
+    text-align: center;
+    padding: 10px;
+    color: #555;
+    font-size: 14px;
+    border-top: 1px solid #ddd;
+}

@@ -5,42 +5,30 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="9e1043b9-266a-4d69-b2e8-b994d86ea157" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/static/account.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/admin_dashboard.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/seller_extra.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/templates/account.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/templates/add_product.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/templates/admin_dashboard.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/templates/coins.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/templates/pay_with_shopeepay.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/templates/seller_earnings.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/templates/seller_messages.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/templates/seller_notifications.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/templates/seller_products.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/templates/seller_reviews.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/templates/seller_settings.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/templates/shopeepay.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/templates/spaylater.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/templates/to_pay.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/templates/to_rate.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/templates/to_receive.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/templates/to_ship.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/templates/vouchers.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/to_ship.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app.py" beforeDir="false" afterPath="$PROJECT_DIR$/app.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/database.db" beforeDir="false" afterPath="$PROJECT_DIR$/database.db" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/static/admin_approved_order.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/seller_approved_order.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/static/admindashboard.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/sellerdashboard.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/static/landingpage.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/landingpage.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/static/matcart.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/matcart.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/static/my_orders.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/my_orders.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/admin_approved_orders.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/seller_approved_orders.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/admindashboard.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/sellerdashboard.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/account.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/account.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/account.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/account.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/admin_dashboard.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/admin_dashboard.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/basket.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/basket.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/blanket.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/blanket.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/booties.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/booties.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/checkout.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/checkout.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/flowers.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/flowers.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/homedecor.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/homedecor.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/landingpage.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/landingpage.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/login.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/login.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/matcart.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/matcart.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/materials.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/materials.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/my_orders.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/my_orders.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/register.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/register.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/scarf.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/scarf.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/sellerdashboard.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/sellerdashboard.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/to_pay.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/to_pay.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/to_rate.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/to_rate.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/to_receive.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/to_receive.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/to_ship.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/to_ship.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/toys.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/toys.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
